@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPACEX PVP | Tienda oficial</title>
+<meta name="theme-color" content="#090617">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<style>
+:root{--bg:#080613;--panel:#120d24;--panel2:#19112f;--purple:#a855f7;--violet:#7c3aed;--text:#f5efff;--muted:#b9aaca;--line:#302044}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#3b1768 0,transparent 42%),linear-gradient(180deg,#080613,#0d0819 55%,#080613);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
+header{position:sticky;top:0;z-index:10;background:#090617eF;backdrop-filter:blur(14px);border-bottom:1px solid #392451}
+.nav{max-width:1100px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.logo{font-weight:1000;letter-spacing:2px;font-size:20px;background:linear-gradient(90deg,#d8b4fe,#9333ea,#c084fc);color:transparent;background-clip:text}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:#d9c9ea;text-decoration:none;padding:8px 11px;border-radius:10px;font-size:13px}nav a:hover{background:#24143b;color:white}
+button{border:0;cursor:pointer;color:white;font-weight:800;border-radius:11px;padding:11px 15px;background:linear-gradient(110deg,#9333ea,#6d28d9);box-shadow:0 5px 20px #7c3aed35}button:hover{filter:brightness(1.13);transform:translateY(-1px)}
+.secondary{background:#241735;border:1px solid #4b3264;box-shadow:none}.wrap{max-width:1100px;margin:auto;padding:28px 18px}
+.hero{text-align:center;padding:72px 15px 55px}.eyebrow{color:#c084fc;text-transform:uppercase;letter-spacing:4px;font-size:11px;font-weight:900}
+h1{font-size:clamp(38px,8vw,68px);line-height:1.03;margin:13px 0;background:linear-gradient(90deg,#fff,#d8b4fe,#a855f7);color:transparent;background-clip:text;letter-spacing:1px}
+.hero p{color:var(--muted);max-width:590px;margin:0 auto 23px;line-height:1.7}.glow{height:1px;background:linear-gradient(90deg,transparent,#a855f7,transparent);margin:0 auto;max-width:700px}
+.section-title{text-align:center;margin:35px 0 22px}.section-title h2{font-size:27px;margin:0 0 8px}.section-title p{color:var(--muted);margin:0;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:linear-gradient(145deg,#17102a,#0f0b1c);border:1px solid var(--line);border-radius:18px;padding:21px;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#a855f7,transparent)}
+.tag{font-size:10px;color:#d8b4fe;letter-spacing:2px;font-weight:900}.card h3{font-size:22px;margin:10px 0 5px}.price{font-size:27px;font-weight:950;margin:12px 0}.price small{font-size:12px;color:var(--muted);font-weight:600}.desc{color:var(--muted);font-size:13px;line-height:1.55;min-height:42px}
+.actions{display:flex;gap:8px;margin-top:17px}.actions button{flex:1}.tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
+.tab.active{background:linear-gradient(110deg,#9333ea,#6d28d9)}.tab{background:#1a1229;border:1px solid #49305f;box-shadow:none}
+.panel{background:#100b1d;border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;color:#ded2ec;line-height:1.7}
+.panel h3{margin-top:0;color:white}.muted{color:var(--muted)}.realm-code{font-size:clamp(17px,4vw,24px);font-weight:900;letter-spacing:1px;color:#d8b4fe;word-break:break-word}
+footer{text-align:center;color:#8d7c9e;padding:35px 15px;border-top:1px solid #241735;font-size:12px}
+.modal-bg{display:none;position:fixed;inset:0;background:#05030bdc;z-index:30;align-items:center;justify-content:center;padding:16px}.modal-bg.show{display:flex}.modal{width:min(480px,100%);background:#140d25;border:1px solid #68408e;border-radius:18px;padding:23px;max-height:85vh;overflow:auto}.modal h3{margin-top:0}.modal-row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #302044}.modal-actions{display:flex;gap:8px;margin-top:17px}.modal-actions button{flex:1}
+.cart-count{display:inline-grid;place-items:center;background:#e9d5ff;color:#32104f;border-radius:50%;width:19px;height:19px;font-size:11px;margin-left:4px}
+#verify{position:fixed;inset:0;z-index:50;background:#080613;display:flex;align-items:center;justify-content:center;padding:20px}
+.verify-box{width:min(420px,100%);background:#120d24;border:1px solid #573477;border-radius:22px;padding:30px;text-align:center;box-shadow:0 0 70px #7c3aed30}
+.verify-logo{font-size:35px;font-weight:1000;letter-spacing:3px;color:transparent;background:radial-gradient(circle,#e9d5ff 1px,transparent 1.7px) 0 0/9px 9px,linear-gradient(90deg,#d8b4fe,#9333ea);background-clip:text;-webkit-background-clip:text;animation:drift 5s linear infinite}
+@keyframes drift{to{background-position:90px 0,0 0}}.verify-box p{color:var(--muted);font-size:13px;line-height:1.6}.cf-turnstile{margin:18px auto;display:flex;justify-content:center}
+#verifyError{color:#fca5a5;font-size:12px;min-height:18px}
+@media(max-width:600px){.hero{padding-top:50px}.nav{justify-content:center}nav{justify-content:center}.actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<div id="verify">
+ <div class="verify-box">
+  <div class="verify-logo">SPACEX PVP</div>
+  <p>Verificación de seguridad para ingresar a la tienda oficial.</p>
+  <div class="cf-turnstile" id="turnstile-box" data-sitekey="PON_AQUI_TU_SITE_KEY" data-callback="turnstileOk" data-expired-callback="turnstileExpired" data-error-callback="turnstileError" data-theme="dark"></div>
+  <div id="verifyError"></div>
+  <p class="muted">Protegido por Cloudflare Turnstile</p>
+ </div>
+</div>
+<header><div class="nav">
+ <div class="logo">✦ SPACEX PVP</div>
+ <nav><a href="#inicio">Inicio</a><a href="#rangos">Rangos</a><a href="#extras">Extras</a><a href="#comprar">Cómo comprar</a><a href="#realm">Realm</a></nav>
+ <button class="secondary" onclick="openCart()">Carrito <span class="cart-count" id="cartCount">0</span></button>
+</div></header>
+<main>
+<section class="hero" id="inicio"><div class="eyebrow">TIENDA OFICIAL · BEDROCK</div><h1>SPACEX PVP</h1><p>Desbloquea rangos, personaliza tu identidad y disfruta de ventajas exclusivas dentro del Realm.</p><button onclick="document.querySelector('#rangos').scrollIntoView({behavior:'smooth'})">Explorar tienda</button></section>
+<div class="glow"></div>
+<section class="wrap" id="rangos"><div class="section-title"><h2>✦ Rangos exclusivos</h2><p>Elige el rango que llevará tu aventura a otro nivel.</p></div><div class="grid" id="rankGrid"></div></section>
+<section class="wrap" id="extras"><div class="section-title"><h2>✧ Extras</h2><p>Servicios adicionales para tu cuenta.</p></div><div class="tabs"><button class="tab active" onclick="showExtras('tags',this)">Tags personalizados</button><button class="tab" onclick="showExtras('unbans',this)">Unbans</button></div><div class="grid" id="extrasGrid"></div></section>
+<section class="wrap" id="comprar"><div class="section-title"><h2>Cómo comprar</h2><p>Un proceso sencillo y con verificación manual.</p></div><div class="grid">
+ <div class="panel"><h3>01 · Añade al carrito</h3>Selecciona los rangos o extras que quieras comprar y revisa el total en USD.</div>
+ <div class="panel"><h3>02 · Realiza el pago</h3>Continúa a PayPal desde el botón de pago. Comprueba el total antes de confirmar.</div>
+ <div class="panel"><h3>03 · Abre un ticket</h3>En Discord, abre un ticket y comparte el comprobante de pago junto con tu gamertag de Minecraft.</div>
+ </div><div class="panel"><b>Importante:</b> La entrega se coordina después de que el equipo verifique el pago. Las compras de unban no garantizan que se retire una sanción; cada caso debe ser revisado por el staff.</div></section>
+<section class="wrap" id="realm"><div class="section-title"><h2>✦ Únete al Realm</h2><p>Te esperamos dentro de SPACEX PVP.</p></div><div class="panel" style="text-align:center"><div class="tag">CÓDIGO DEL REALM</div><div class="realm-code" id="realmCode">TUAE4gRRaNaDTrY</div><button style="margin-top:15px" onclick="copyRealm()">Copiar código</button></div></section>
+</main><footer>© SPACEX PVP · Tienda oficial. Todos los precios están expresados en USD.</footer>
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
+<script>
+const ranks=[
+ {name:"VIP",price:4,desc:"Un primer paso para destacar en el Realm.",details:"Rango VIP con beneficios exclusivos dentro del servidor."},
+ {name:"Galaxy",price:8,desc:"Lleva tu experiencia un poco más lejos.",details:"Rango Galaxy con ventajas especiales y reconocimiento."},
+ {name:"SpaceX",price:14,desc:"Un rango avanzado para jugadores destacados.",details:"Rango SpaceX con beneficios superiores dentro del Realm."},
+ {name:"Eterno",price:18,desc:"El rango más exclusivo de la tienda.",details:"Rango Eterno, la categoría más alta disponible."}
+];
+const tags=[{name:"Tag personalizado",price:5,desc:"Solicita un tag personalizado para tu cuenta."}];
+const unbans=[
+ {name:"Unban por días",price:3,desc:"Solicitud de revisión de sanción por días."},
+ {name:"Unban por meses",price:5,desc:"Solicitud de revisión de sanción por meses."},
+ {name:"Unban permanente",price:8,desc:"Solicitud de revisión de sanción permanente."}
+];
+let cart=[];
+function money(n){return "$"+n.toFixed(2)+" USD"}
+function card(p,type){return `<article class="card"><div class="tag">${type}</div><h3>${p.name}</h3><div class="price">${money(p.price)}</div><div class="desc">${p.desc}</div><div class="actions">${type==="RANGO"?`<button class="secondary" onclick="viewRank('${p.name}')">VER</button>`:""}<button onclick="addCart('${p.name}',${p.price})">Añadir</button></div></article>`}
+document.getElementById("rankGrid").innerHTML=ranks.map(p=>card(p,"RANGO")).join("");
+function showExtras(type,el){document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));el.classList.add("active");document.getElementById("extrasGrid").innerHTML=(type==="tags"?tags:unbans).map(p=>card(p,type==="tags"?"TAG PERSONALIZADO":"UNBAN")).join("")}
+showExtras("tags",document.querySelector(".tab"));
+function viewRank(name){let p=ranks.find(x=>x.name===name);showModal(`<h3>✦ Rango ${p.name}</h3><p class="muted">${p.details}</p><div class="price">${money(p.price)}</div><div class="modal-actions"><button onclick="addCart('${p.name}',${p.price});closeModal()">Añadir al carrito</button><button class="secondary" onclick="closeModal()">Cerrar</button></div>`)}
+function addCart(name,price){cart.push({name,price});document.getElementById("cartCount").textContent=cart.length;showToast(name+" añadido al carrito")}
+function openCart(){let total=cart.reduce((s,x)=>s+x.price,0);let rows=cart.length?cart.map((x,i)=>`<div class="modal-row"><span>${x.name}</span><b>${money(x.price)} <button class="secondary" style="padding:5px 8px;margin-left:5px" onclick="removeItem(${i})">×</button></b></div>`).join(""):"<p class='muted'>Tu carrito está vacío.</p>";showModal(`<h3>Tu carrito</h3>${rows}<div class="modal-row"><b>Total</b><b>${money(total)}</b></div><div class="modal-actions"><button ${cart.length?"":"disabled"} onclick="checkout()">Pagar con PayPal</button><button class="secondary" onclick="closeModal()">Seguir viendo</button></div><p class="muted" style="font-size:11px">Después del pago, abre un ticket en Discord y envía tu comprobante y gamertag.</p>`)}
+function removeItem(i){cart.splice(i,1);document.getElementById("cartCount").textContent=cart.length;openCart()}
+function checkout(){let total=cart.reduce((s,x)=>s+x.price,0);if(!total)return;location.href="https://www.paypal.me/Malcom/"+total.toFixed(2)}
+function showModal(content){document.getElementById("modal").innerHTML=content;document.getElementById("modalBg").classList.add("show")}
+function closeModal(){document.getElementById("modalBg").classList.remove("show")}
+function showToast(msg){let t=document.createElement("div");t.textContent=msg;t.style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:60;background:#25153b;border:1px solid #8150a8;padding:11px 17px;border-radius:12px;color:white";document.body.appendChild(t);setTimeout(()=>t.remove(),1800)}
+function copyRealm(){navigator.clipboard.writeText(document.getElementById("realmCode").textContent).then(()=>showToast("Código copiado"))}
+function turnstileOk(token){fetch("/api/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token})}).then(r=>r.json()).then(d=>{if(d.success){document.getElementById("verify").style.display="none"}else{document.getElementById("verifyError").textContent="No se pudo verificar. Inténtalo otra vez."}}).catch(()=>document.getElementById("verifyError").textContent="Error de conexión. Inténtalo de nuevo.")}
+function turnstileExpired(){document.getElementById("verifyError").textContent="La verificación expiró. Vuelve a completarla."}
+function turnstileError(){document.getElementById("verifyError").textContent="No se pudo cargar la verificación. Revisa la configuración."}
+</script>
+</body></html>
